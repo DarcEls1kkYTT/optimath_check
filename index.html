@@ -874,6 +874,18 @@ transition-duration: .01ms !important;
 }
 }
 
+/* Ֆունկցիաների առանձին ալգորիթմների ներդիրներ */
+.function-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:8px;border:1px solid var(--border);border-radius:14px;background:rgba(225,242,255,.65)}
+.function-tab{flex:1 1 190px;border:1px solid transparent;border-radius:10px;padding:12px 16px;background:transparent;color:#426b89;font-weight:800;transition:background .2s,color .2s,box-shadow .2s}
+.function-tab:hover{background:rgba(255,255,255,.8)}
+.function-tab.active{background:#fff;color:#236f9f;border-color:#c7e3f5;box-shadow:0 4px 14px rgba(54,112,153,.10)}
+.function-tab-panel{padding:22px 20px 18px;border:1px solid var(--border);border-top:0;border-radius:0 0 15px 15px;background:rgba(255,255,255,.55)}
+.function-tab-panel[hidden]{display:none}
+.function-tab-panel h4{margin:12px 0 8px;color:#326c96}
+.algorithm-list{padding-left:25px;margin:12px 0 18px}
+.algorithm-list li{padding-left:5px;margin:9px 0;color:#526b80}
+@media(max-width:600px){.function-tab-panel{padding:17px 13px}.function-tabs{gap:6px}.function-tab{padding:10px 8px;font-size:13px}}
+
 /* Հետազոտության աղյուսակ և գրաֆիկներ */
 .route-table-wrap{overflow-x:auto;margin:18px 0}
 .route-table{width:100%;border-collapse:collapse;font-size:14px}
@@ -1353,19 +1365,53 @@ y = x² ֆունկցիայի գրաֆիկը պարաբոլ է։
 <div class="formula-box">\[\Delta t = t_0 - t, \qquad P = \frac{t_0-t}{t_0}\times 100\%\]</div>
 <p>Այստեղ t₀-ն ելակետային ժամանակն է, t-ն՝ ընտրված տարբերակի ժամանակը, P-ն՝ խնայողության տոկոսը \(t_0>0\)։ Միջին թվաբանականը՝</p>
 <div class="formula-box">\[\bar{s} = \frac{s_1+s_2+\cdots+s_n}{n}, \qquad \bar{t} = \frac{t_1+t_2+\cdots+t_n}{n}\]</div>
-<p>Գծային ֆունկցիայի հիմնական բանաձևերը՝</p>
+<div class="function-tabs" role="tablist" aria-label="Ֆունկցիաների ալգորիթմներ">
+<button class="function-tab active" id="linearTab" type="button" role="tab" aria-selected="true" aria-controls="linearPanel">Գծային ֆունկցիա</button>
+<button class="function-tab" id="quadraticTab" type="button" role="tab" aria-selected="false" aria-controls="quadraticPanel">Քառակուսային ֆունկցիա</button>
+</div>
+<div class="function-tab-panel active" id="linearPanel" role="tabpanel" aria-labelledby="linearTab">
+<h4>Գծային ֆունկցիա՝ հիմնական բանաձևեր</h4>
+<p>Գծային ֆունկցիան ունի \\(y=ax+b\\) տեսքը, որտեղ \\(a\\)-ն թեքության գործակիցն է, իսկ \\(b\\)-ն՝ \\(y\\)-առանցքի հետ հատման կետի կոորդինատը։</p>
 <div class="formula-box">
 \\[y=ax+b\\]
-\\[x_0=-\\frac{b}{a},\\qquad a\\ne0\\]
 \\[a=\\frac{y_2-y_1}{x_2-x_1},\\qquad x_1\\ne x_2\\]
+\\[x_0=-\\frac{b}{a},\\qquad a\\ne0\\]
 </div>
-<p>Քառակուսային ֆունկցիայի հիմնական բանաձևերը՝</p>
+<h4>Գծային ֆունկցիայի կառուցման ալգորիթմ</h4>
+<ol class="algorithm-list">
+<li>Գրիր ֆունկցիան \\(y=ax+b\\) տեսքով և որոշիր \\(a\\)-ն ու \\(b\\)-ն։</li>
+<li>Ընտրիր \\(x\\)-ի առնվազն երկու տարբեր արժեք։</li>
+<li>Յուրաքանչյուր արժեք տեղադրիր բանաձևում և հաշվիր համապատասխան \\(y\\)-ը։</li>
+<li>Կոորդինատային հարթության վրա նշիր ստացված երկու կետերը և միացրու ուղիղ գծով։</li>
+<li>Եթե պետք է գտնել ֆունկցիայի զրոն, դիր \\(y=0\\) և լուծիր \\(ax+b=0\\) հավասարումը։</li>
+</ol>
+<div class="example-box">
+<strong>Օրինակ</strong>
+<p>Եթե \\(y=2x+1\\), ապա \\(x=0\\)-ի դեպքում \\(y=1\\), իսկ \\(x=2\\)-ի դեպքում՝ \\(y=5\\)։ Գրաֆիկը անցնում է \\((0,1)\\) և \\((2,5)\\) կետերով։ Ֆունկցիայի զրոն՝ \\(x_0=-\\frac12\\)։</p>
+</div>
+</div>
+<div class="function-tab-panel" id="quadraticPanel" role="tabpanel" aria-labelledby="quadraticTab" hidden>
+<h4>Քառակուսային ֆունկցիա՝ հիմնական բանաձևեր</h4>
+<p>Քառակուսային ֆունկցիան ունի \\(y=ax^2+bx+c\\) տեսքը, որտեղ \\(a\\ne0\\)։ Նրա գրաֆիկը պարաբոլ է։</p>
 <div class="formula-box">
 \\[y=ax^2+bx+c,\\qquad a\\ne0\\]
 \\[D=b^2-4ac\\]
 \\[x_{1,2}=\\frac{-b\\pm\\sqrt D}{2a}\\]
-\\[x_{\\text{գ}}=-\\frac{b}{2a},\\qquad y_{\\text{գ}}=-\\frac{D}{4a}=f(x_{\\text{գ}})\\]
-\\[a>0:\\ y_{\\min}=y_{\\text{գ}},\\qquad a<0:\\ y_{\\max}=y_{\\text{գ}}\\]
+\\[x_{\\text{գ}}=-\\frac{b}{2a},\\qquad y_{\\text{գ}}=f(x_{\\text{գ}})=-\\frac{D}{4a}\\]
+\\[\\text{Սիմետրիայի առանցք՝ }x=-\\frac{b}{2a}\\]
+</div>
+<h4>Քառակուսային ֆունկցիայի ուսումնասիրման ալգորիթմ</h4>
+<ol class="algorithm-list">
+<li>Որոշիր գործակիցները՝ \\(a\\), \\(b\\), \\(c\\), և ստուգիր, որ \\(a\\ne0\\)։</li>
+<li>Հաշվիր տարբերիչը՝ \\(D=b^2-4ac\\)։ Եթե \\(D>0\\), կան երկու տարբեր իրական արմատ, եթե \\(D=0\\)՝ մեկ կրկնակի արմատ, իսկ եթե \\(D<0\\)՝ իրական արմատներ չկան։</li>
+<li>Գտիր պարաբոլի գագաթի աբսցիսը՝ \\(x_{\\text{գ}}=-\\frac{b}{2a}\\), ապա հաշվիր \\(y_{\\text{գ}}=f(x_{\\text{գ}})\\)։</li>
+<li>Որոշիր ճյուղերի ուղղությունը․ եթե \\(a>0\\), դրանք ուղղված են վերև, իսկ եթե \\(a<0\\),՝ ներքև։</li>
+<li>Նշիր գագաթը և, անհրաժեշտության դեպքում, արմատները, ապա կառուցիր պարաբոլը՝ հաշվի առնելով սիմետրիայի առանցքը։</li>
+</ol>
+<div class="example-box">
+<strong>Օրինակ</strong>
+<p>\\(y=x^2-6x+13\\) ֆունկցիայի համար՝ \\(a=1\\), \\(b=-6\\), \\(c=13\\), ուստի \\(D=36-52=-16\\)։ Գագաթի կոորդինատներն են \\(x_{\\text{գ}}=3\\), \\(y_{\\text{գ}}=4\\)։ Քանի որ \\(a>0\\), պարաբոլն ունի նվազագույն արժեք՝ \\(4\\)։</p>
+</div>
 </div>
 <h3>2. Երթուղիների պայմանական համեմատություն</h3>
 <p>Հետևյալ տվյալները ուսումնական մոդելի պայմանական արժեքներ են, ոչ թե Երևանի ճանապարհների իրական չափումներ։ Համեմատության համար ենթադրում ենք նույն մեկնարկային և վերջնական կետերը։</p>
@@ -1987,5 +2033,38 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 </script>
+
+<script>
+(function(){
+  const tabs = [
+    {button: document.getElementById('linearTab'), panel: document.getElementById('linearPanel')},
+    {button: document.getElementById('quadraticTab'), panel: document.getElementById('quadraticPanel')}
+  ];
+  function activateTab(index){
+    tabs.forEach((tab,i)=>{
+      const active = i === index;
+      tab.button.classList.toggle('active',active);
+      tab.button.setAttribute('aria-selected',String(active));
+      tab.panel.hidden = !active;
+      tab.panel.classList.toggle('active',active);
+    });
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([tabs[index].panel]).catch(()=>{});
+    }
+  }
+  tabs.forEach((tab,index)=>{
+    tab.button.addEventListener('click',()=>activateTab(index));
+    tab.button.addEventListener('keydown',event=>{
+      if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+        event.preventDefault();
+        const next=(index+(event.key==='ArrowRight'?1:tabs.length-1))%tabs.length;
+        tabs[next].button.focus();
+        activateTab(next);
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
