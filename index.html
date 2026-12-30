@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf5ff">
+<meta name="description" content="OPTIMATH՝ մաթեմատիկական գիտելիքներ, ֆունկցիաների գրաֆիկներ և տրանսպորտային լոգիստիկայի հետազոտություն։">
+<title>OPTIMATH | Մաթեմատիկա և լոգիստիկա</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap');
+:root {
+--blue: #398fc9;
+--blue-dark: #285e83;
+--blue-light: #e0f2ff;
+--gold: #e8bd62;
+--text: #29445a;
+--muted: #667f92;
+--glass: rgba(255,255,255,.76);
+--border: rgba(117,175,215,.28);
+--shadow: 0 12px 35px rgba(54,112,153,.10);
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+html {
+scroll-behavior: smooth;
+scroll-padding-top: 90px;
+}
+body {
+font-family: 'Noto Sans Armenian', Arial, sans-serif;
+color: var(--text);
+background:
+radial-gradient(circle at 10% 12%, #dff2ff 0, transparent 30%),
+radial-gradient(circle at 90% 38%, #e5f4ff 0, transparent 30%),
+linear-gradient(145deg, #f9fcff, #edf7ff 55%, #f9fcff);
+line-height: 1.75;
+overflow-x: hidden;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+button, input, select {
+font: inherit;
+}
+button {
+cursor: pointer;
+}
+.site-header {
+position: sticky;
+top: 0;
+z-index: 1000;
+min-height: 76px;
+padding: 9px 5%;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+background: rgba(255,255,255,.86);
+border-bottom: 1px solid var(--border);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+box-shadow: 0 5px 24px rgba(40,95,135,.06);
+}
+.brand, .footer-brand {
+display: flex;
+align-items: center;
+gap: 10px;
+color: var(--blue-dark);
+font-size: 22px;
+font-weight: 800;
+white-space: nowrap;
+}
+.site-logo {
+width: 52px;
+height: 52px;
+object-fit: contain;
+display: block;
+}
+.site-header nav {
+display: flex;
+align-items: center;
+gap: 17px;
+}
+.site-header nav a {
+color: #435e73;
+font-size: 12px;
+font-weight: 600;
+transition: color .2s;
+}
+.site-header nav a:hover,
+.site-header nav a.active {
+color: var(--blue);
+}
+.menu-toggle {
+display: none;
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 6px 12px;
+background: white;
+color: var(--blue-dark);
+font-size: 24px;
+}
+/* Գլխավոր էջ */
+.hero {
+min-height: 490px;
+padding: 75px 8%;
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+gap: 35px;
+overflow: hidden;
+background:
+radial-gradient(circle at 80% 45%, rgba(121,202,255,.32), transparent 30%),
+linear-gradient(120deg, #e5f4ff, #f8fcff 65%, #d9efff);
+border-bottom: 1px solid var(--border);
+}
+.hero-content {
+max-width: 720px;
+position: relative;
+z-index: 2;
+}
+.eyebrow {
+color: #478fbe;
+font-size: 11px;
+letter-spacing: 1.2px;
+font-weight: 800;
+}
+.hero h1 {
+font-size: clamp(30px, 4vw, 49px);
+line-height: 1.3;
+color: #285b80;
+margin: 17px 0;
+}
+.hero-content > p:not(.hero-motto) {
+max-width: 620px;
+color: #587086;
+font-size: 16px;
+margin-bottom: 25px;
+}
+.primary-button {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+border: 0;
+border-radius: 30px;
+padding: 12px 23px;
+background: linear-gradient(120deg, #f4d58a, #e8b950);
+color: #57451f;
+font-weight: 800;
+box-shadow: 0 7px 20px rgba(210,163,64,.2);
+transition: transform .2s, box-shadow .2s;
+}
+.primary-button:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 25px rgba(210,163,64,.28);
+}
+.hero-motto {
+margin-top: 25px;
+color: #71869a;
+font-size: 13px;
+font-style: italic;
+}
+/* Շարժվող մաթեմատիկական տարրեր */
+.hero-animation {
+min-height: 330px;
+position: relative;
+display: grid;
+place-items: center;
+overflow: hidden;
+border: 1px solid rgba(255,255,255,.9);
+border-radius: 35px;
+background:
+radial-gradient(circle at center, rgba(255,255,255,.9), rgba(215,239,255,.5) 70%);
+box-shadow: inset 0 1px 0 white, var(--shadow);
+}
+.number-display {
+width: 65%;
+min-height: 155px;
+padding: 22px 14px;
+z-index: 2;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 8px;
+border: 1px solid rgba(255,255,255,.95);
+border-radius: 24px;
+background: rgba(255,255,255,.75);
+box-shadow: 0 12px 35px rgba(45,117,164,.12);
+backdrop-filter: blur(12px);
+text-align: center;
+}
+.number-label, .number-caption {
+color: var(--muted);
+font-size: 12px;
+}
+.number-display strong {
+color: var(--blue);
+font-size: clamp(25px, 3vw, 39px);
+font-family: Georgia, serif;
+}
+.floating-formula {
+position: absolute;
+z-index: 1;
+color: rgba(44,126,181,.48);
+font-size: 25px;
+font-weight: 800;
+animation: floatFormula 7s ease-in-out infinite alternate;
+}
+.formula-a { top: 12%; left: 10%; animation-delay: 0s; }
+.formula-b { top: 18%; right: 12%; animation-delay: 1s; }
+.formula-c { bottom: 14%; left: 9%; animation-delay: 2s; }
+.formula-d { bottom: 12%; right: 9%; animation-delay: 1.5s; }
+.formula-e { top: 48%; left: 3%; animation-delay: 2.5s; }
+.formula-f { top: 48%; right: 4%; animation-delay: .5s; }
+@keyframes floatFormula {
+0% { transform: translateY(0) rotate(-5deg); }
+50% { transform: translateY(-17px) rotate(5deg); }
+100% { transform: translateY(10px) rotate(-3deg); }
+}
+.animation-orbit {
+position: absolute;
+width: 270px;
+height: 270px;
+border: 1px solid rgba(71,157,211,.18);
+border-radius: 50%;
+animation: orbitSpin 18s linear infinite;
+}
+.orbit-one {
+width: 290px;
+height: 290px;
+}
+.orbit-two {
+width: 220px;
+height: 220px;
+animation-direction: reverse;
+animation-duration: 14s;
+}
+@keyframes orbitSpin {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+/* Ներածական քարտեր */
+.intro-strip {
+max-width: 1150px;
+margin: -1px auto 0;
+padding: 24px 5%;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 15px;
+}
+.intro-item {
+display: flex;
+align-items: center;
+gap: 13px;
+padding: 17px;
+border: 1px solid rgba(255,255,255,.95);
+border-radius: 17px;
+background: var(--glass);
+box-shadow: var(--shadow);
+backdrop-filter: blur(12px);
+}
+.intro-icon {
+width: 46px;
+height: 46px;
+flex: 0 0 46px;
+display: grid;
+place-items: center;
+border-radius: 14px;
+background: #e0f2ff;
+color: #3789bd;
+font-size: 20px;
+font-weight: 800;
+}
+.intro-item strong {
+color: #315f83;
+font-size: 13px;
+}
+.intro-item p {
+color: var(--muted);
+font-size: 11px;
+}
+/* Ընդհանուր բաժիններ */
+.section {
+padding: 75px 7%;
+}
+.section-heading {
+max-width: 850px;
+margin: 0 auto 35px;
+text-align: center;
+}
+.section-heading h2 {
+color: #2b5d83;
+font-size: clamp(27px, 3.5vw, 37px);
+line-height: 1.35;
+margin: 7px 0 10px;
+}
+.section-heading p {
+color: var(--muted);
+font-size: 14px;
+}
+/* Դասեր */
+.lesson-list {
+max-width: 1050px;
+margin: auto;
+display: grid;
+gap: 15px;
+}
+.lesson-card {
+overflow: hidden;
+border: 1px solid rgba(255,255,255,.95);
+outline: 1px solid var(--border);
+border-radius: 19px;
+background: var(--glass);
+box-shadow: var(--shadow);
+backdrop-filter: blur(15px);
+}
+.lesson-card summary {
+min-height: 65px;
+display: flex;
+align-items: center;
+gap: 15px;
+padding: 13px 20px;
+color: #315f83;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+list-style: none;
+}
+.lesson-card summary::-webkit-details-marker {
+display: none;
+}
+.lesson-card summary::after {
+content: "⌄";
+margin-left: auto;
+color: var(--blue);
+font-size: 25px;
+transition: transform .2s;
+}
+.lesson-card details[open] summary::after {
+transform: rotate(180deg);
+}
+.lesson-number {
+width: 37px;
+height: 37px;
+flex: 0 0 37px;
+display: grid;
+place-items: center;
+border-radius: 12px;
+background: #e0f1ff;
+color: #287db7;
+font-size: 13px;
+}
+.lesson-content {
+padding: 12px 25px 25px;
+border-top: 1px solid var(--border);
+}
+.lesson-content h3 {
+color: #2b628e;
+margin: 15px 0 8px;
+}
+.lesson-content h4 {
+color: #3b719a;
+margin: 16px 0 6px;
+}
+.lesson-content p, .lesson-content li {
+color: #526b80;
+margin: 9px 0;
+}
+.lesson-content ul {
+padding-left: 22px;
+}
+.formula-box, .example-box {
+margin: 15px 0;
+padding: 15px 18px;
+border-radius: 13px;
+}
+.formula-box {
+background: rgba(220,241,255,.8);
+color: #245e91;
+line-height: 2;
+font-size: 17px;
+border-left: 4px solid #69b8e8;
+}
+.example-box {
+background: rgba(255,247,225,.82);
+border-left: 4px solid var(--gold);
+color: #6b5b38;
+}
+.task-box {
+margin-top: 22px;
+padding: 20px;
+border: 1px solid rgba(106,175,218,.25);
+border-radius: 16px;
+background: rgba(236,247,255,.85);
+}
+.task-box h4 {
+margin-top: 0;
+color: #2d6e9e;
+}
+.answer-input {
+width: 100%;
+min-height: 45px;
+margin: 8px 0 12px;
+padding: 10px 13px;
+border: 1px solid #c9dfef;
+border-radius: 10px;
+background: rgba(255,255,255,.9);
+color: var(--text);
+outline: none;
+}
+.answer-input:focus {
+border-color: #69b8e8;
+box-shadow: 0 0 0 3px rgba(105,184,232,.15);
+}
+.check-button {
+border: 0;
+border-radius: 10px;
+padding: 10px 17px;
+background: #5ba5d8;
+color: white;
+font-weight: 700;
+transition: background .2s;
+}
+.check-button:hover {
+background: #327fb4;
+}
+.feedback {
+min-height: 24px;
+margin-top: 10px;
+font-weight: 700;
+font-size: 13px;
+}
+.feedback.correct { color: #23834f; }
+.feedback.incorrect { color: #c45d4b; }
+/* Գրաֆիկների լաբորատորիա */
+.graph-section {
+background: linear-gradient(135deg, rgba(217,239,255,.75), rgba(244,250,255,.8));
+}
+.graph-panel {
+max-width: 1150px;
+margin: auto;
+padding: 25px;
+display: grid;
+grid-template-columns: 280px 1fr;
+gap: 25px;
+border: 1px solid rgba(255,255,255,.95);
+border-radius: 20px;
+background: var(--glass);
+box-shadow: var(--shadow);
+backdrop-filter: blur(15px);
+}
+.graph-tools {
+display: flex;
+flex-direction: column;
+align-items: stretch;
+}
+.graph-tools label {
+color: #3a6f94;
+font-weight: 700;
+font-size: 13px;
+}
+.graph-tools select,
+.graph-tools input {
+width: 100%;
+min-height: 47px;
+margin: 8px 0 17px;
+padding: 10px 13px;
+border: 1px solid #c9dfef;
+border-radius: 10px;
+background: rgba(255,255,255,.94);
+color: var(--text);
+outline: none;
+}
+.graph-tools select:focus,
+.graph-tools input:focus {
+border-color: #69b8e8;
+box-shadow: 0 0 0 3px rgba(105,184,232,.15);
+}
+.graph-message {
+color: #397ca8;
+font-size: 13px;
+margin-top: 12px;
+}
+.input-hint {
+color: var(--muted);
+font-size: 11px;
+margin-top: 12px;
+}
+.graph-display {
+min-width: 0;
+min-height: 370px;
+padding: 10px;
+border: 1px solid var(--border);
+border-radius: 15px;
+background: rgba(255,255,255,.88);
+}
+#functionCanvas {
+display: block;
+width: 100%;
+height: 350px;
+}
+/* Հետազոտություն */
+.research-panel {
+max-width: 1100px;
+margin: auto;
+padding: 30px;
+border: 1px solid rgba(255,255,255,.95);
+border-radius: 20px;
+background: var(--glass);
+box-shadow: var(--shadow);
+backdrop-filter: blur(15px);
+}
+.research-text p,
+.research-text li {
+color: #526b80;
+margin-bottom: 12px;
+}
+.research-text h3 {
+color: #326c96;
+margin: 18px 0 10px;
+}
+.research-text ul {
+padding-left: 22px;
+}
+.quote {
+display: block;
+color: #9a762b;
+margin-top: 18px;
+}
+/* Նախագծեր */
+.projects-grid {
+max-width: 1150px;
+margin: auto;
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 20px;
+}
+.project-card {
+padding: 23px;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 12px;
+border: 1px solid rgba(255,255,255,.95);
+border-radius: 20px;
+background: var(--glass);
+box-shadow: var(--shadow);
+backdrop-filter: blur(14px);
+transition: transform .25s, box-shadow .25s;
+}
+.project-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 17px 38px rgba(55,112,155,.15);
+}
+.project-icon {
+width: 62px;
+height: 62px;
+display: grid;
+place-items: center;
+border-radius: 19px;
+background: #e1f2ff;
+font-size: 32px;
+}
+.project-card h3 {
+color: #315f83;
+font-size: 16px;
+line-height: 1.5;
+}
+.project-card p {
+color: var(--muted);
+font-size: 13px;
+flex: 1;
+}
+.project-card > a {
+color: #287db7;
+font-weight: 700;
+font-size: 13px;
+}
+.qr-code {
+min-height: 110px;
+width: 100%;
+display: flex;
+justify-content: flex-start;
+align-items: center;
+padding-top: 8px;
+}
+.qr-code img, .qr-code canvas {
+max-width: 100px;
+height: auto;
+}
+/* Մեր մասին */
+.about-panel {
+max-width: 1000px;
+margin: auto;
+padding: 28px;
+border: 1px solid rgba(255,255,255,.95);
+border-radius: 20px;
+background: var(--glass);
+box-shadow: var(--shadow);
+color: #536e83;
+}
+.about-panel p {
+margin-bottom: 15px;
+}
+.about-panel strong {
+color: #9a762b;
+}
+.subheading {
+margin: 38px 0 22px;
+text-align: center;
+color: #315f83;
+font-size: 25px;
+}
+.team-grid {
+max-width: 850px;
+margin: auto;
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 20px;
+}
+.team-card {
+min-width: 0;
+padding: 14px;
+text-align: center;
+border: 1px solid rgba(255,255,255,.95);
+border-radius: 18px;
+background: rgba(255,255,255,.8);
+box-shadow: var(--shadow);
+}
+.team-card img {
+width: 100%;
+height: 190px;
+object-fit: cover;
+border-radius: 13px;
+display: block;
+}
+.team-card h3 {
+color: #315f83;
+font-size: 14px;
+margin-top: 12px;
+}
+.team-card p {
+color: var(--muted);
+font-size: 12px;
+}
+.school-panel {
+max-width: 1050px;
+margin: 35px auto 0;
+padding: 25px;
+display: grid;
+grid-template-columns: 1.2fr .8fr;
+gap: 25px;
+align-items: center;
+border: 1px solid rgba(255,255,255,.95);
+border-radius: 20px;
+background: var(--glass);
+box-shadow: var(--shadow);
+}
+.school-panel h2 {
+color: #315f83;
+font-size: 22px;
+line-height: 1.5;
+margin: 8px 0;
+}
+.school-panel p {
+color: #586f82;
+font-size: 13px;
+margin: 10px 0;
+}
+.school-image {
+display: block;
+width: 100%;
+max-height: 300px;
+object-fit: cover;
+border-radius: 15px;
+}
+.school-address {
+margin-top: 12px;
+color: #63798d;
+font-size: 12px;
+}
+.map-button {
+margin-top: 10px;
+}
+/* Ստորին հատված */
+.site-footer {
+margin-top: 30px;
+padding: 28px 6%;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 15px;
+background: rgba(222,241,255,.9);
+border-top: 1px solid var(--border);
+color: #557087;
+font-size: 12px;
+}
+.footer-brand {
+font-size: 19px;
+}
+.footer-brand .site-logo {
+width: 42px;
+height: 42px;
+}
+/* Հեռախոսների հարմարեցում */
+@media (max-width: 1000px) {
+.site-header nav {
+gap: 9px;
+}
+.site-header nav a {
+font-size: 10px;
+}
+.hero {
+padding-left: 6%;
+padding-right: 6%;
+}
+.projects-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+}
+@media (max-width: 760px) {
+html {
+scroll-padding-top: 70px;
+}
+.site-header {
+min-height: 65px;
+padding: 7px 4%;
+flex-wrap: wrap;
+}
+.brand {
+font-size: 19px;
+}
+.site-logo {
+width: 43px;
+height: 43px;
+}
+.menu-toggle {
+display: block;
+}
+.site-header nav {
+display: none;
+width: 100%;
+flex-direction: column;
+align-items: stretch;
+gap: 0;
+padding: 8px 0;
+}
+.site-header nav.open {
+display: flex;
+}
+.site-header nav a {
+padding: 10px 8px;
+font-size: 13px;
+border-top: 1px solid var(--border);
+}
+.hero {
+min-height: unset;
+padding: 48px 6%;
+grid-template-columns: 1fr;
+gap: 28px;
+}
+.hero h1 {
+font-size: 31px;
+}
+.hero-animation {
+min-height: 260px;
+}
+.number-display {
+width: 70%;
+}
+.intro-strip {
+grid-template-columns: 1fr;
+padding: 20px 5%;
+}
+.section {
+padding: 52px 5%;
+}
+.section-heading {
+margin-bottom: 25px;
+}
+.section-heading p {
+font-size: 13px;
+}
+.lesson-card summary {
+font-size: 14px;
+padding: 12px;
+}
+.lesson-content {
+padding: 10px 15px 20px;
+}
+.graph-panel {
+grid-template-columns: 1fr;
+padding: 16px;
+}
+.graph-display {
+min-height: 280px;
+}
+#functionCanvas {
+height: 260px;
+}
+.research-panel {
+padding: 20px;
+}
+.projects-grid {
+grid-template-columns: 1fr;
+}
+.project-card {
+padding: 20px;
+}
+.team-grid {
+gap: 9px;
+}
+.team-card {
+padding: 8px;
+}
+.team-card img {
+height: 125px;
+}
+.team-card h3 {
+font-size: 11px;
+line-height: 1.5;
+}
+.team-card p {
+font-size: 10px;
+}
+.school-panel {
+grid-template-columns: 1fr;
+padding: 18px;
+}
+.school-panel h2 {
+font-size: 19px;
+}
+.school-image {
+max-height: 260px;
+}
+.site-footer {
+flex-direction: column;
+text-align: center;
+}
+}
+@media (max-width: 380px) {
+.team-grid {
+gap: 6px;
+}
+.team-card {
+padding: 6px;
+}
+.team-card img {
+height: 100px;
+}
+.team-card h3 {
+font-size: 10px;
+}
+.hero h1 {
+font-size: 27px;
+}
+.floating-formula {
+font-size: 20px;
+}
+}
+/* Շարժման նվազեցման կարգավորում */
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+scroll-behavior: auto !important;
+animation-duration: .01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: .01ms !important;
+}
+}
+
+/* Հետազոտության աղյուսակ և գրաֆիկներ */
+.route-table-wrap{overflow-x:auto;margin:18px 0}
+.route-table{width:100%;border-collapse:collapse;font-size:14px}
+.route-table th,.route-table td{padding:12px;border:1px solid #c9dfef;text-align:left}
+.route-table th{background:#e1f2ff;color:#285b80}
+.research-graph{margin:22px 0;padding:14px;border:1px solid #c9dfef;border-radius:15px;background:#fff}
+.research-graph svg{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
+.research-graph p{text-align:center;font-size:13px}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="#home">
+<img class="site-logo"
+src="https://i.postimg.cc/15DcYCdn/3A9AC779-F11E-42FB-854B-4973D66DD160.png"
+alt="OPTIMATH լոգոն">
+<span>OPTIMATH</span>
+</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Բացել ցանկը">☰</button>
+<nav id="mainNav">
+<a href="#home">Գլխավոր</a>
+<a href="#lessons">Մաթեմատիկական դասեր</a>
+<a href="#graph-lab">Գրաֆիկների լաբորատորիա</a>
+<a href="#research">Ճանապարհների օպտիմալացում</a>
+<a href="#projects">Նախագծեր</a>
+<a href="#about">Մեր մասին</a>
+</nav>
+</header>
+<main>
+<!-- ԳԼԽԱՎՈՐ ԷՋ -->
+<section class="hero" id="home">
+<div class="hero-content">
+<span class="eyebrow">ՄԱԹԵՄԱՏԻԿԱ • ՀԵՏԱԶՈՏՈՒԹՅՈՒՆ • ՆՈՐԱՐԱՐՈՒԹՅՈՒՆ</span>
+<h1>Օպտիմալացման խնդիրներ և տրանսպորտային լոգիստիկա</h1>
+<p>
+Բացահայտենք, թե ինչպես կարող են մաթեմատիկական գիտելիքները,
+տրամաբանական մտածողությունն ու ճշգրիտ հաշվարկները
+նպաստել իրական խնդիրների լուծմանը։
+</p>
+<a class="primary-button" href="#lessons">
+Սկսել ուսումնասիրությունը <span>→</span>
+</a>
+<p class="hero-motto">
+«Հաշվարկում ենք այսօր՝ կառուցելու համար վաղվա խելացի քաղաքը»։
+</p>
+</div>
+<div class="hero-animation" aria-hidden="true">
+<span class="floating-formula formula-a">y = x²</span>
+<span class="floating-formula formula-b">√x</span>
+<span class="floating-formula formula-c">∑ aᵢ</span>
+<span class="floating-formula formula-d">π ≈ 3.14</span>
+<span class="floating-formula formula-e">f(x)</span>
+<span class="floating-formula formula-f">|x|</span>
+<div class="animation-orbit orbit-one"></div>
+<div class="animation-orbit orbit-two"></div>
+<div class="number-display">
+<span class="number-label">Մաթեմատիկան ամենուր է</span>
+<strong id="animatedNumber">1 + 1 = 2</strong>
+<span class="number-caption">Մտածիր • Հաշվիր • Բացահայտիր</span>
+</div>
+</div>
+</section>
+<!-- ԿԱՅՔԻ ՆՊԱՏԱԿԸ -->
+<section class="intro-strip">
+<div class="intro-item">
+<span class="intro-icon">∑</span>
+<div>
+<strong>Մաթեմատիկական գիտելիք</strong>
+<p>Տեսություն, բանաձևեր և օրինակներ</p>
+</div>
+</div>
+<div class="intro-item">
+<span class="intro-icon">ƒ(x)</span>
+<div>
+<strong>Գործնական ուսումնասիրություն</strong>
+<p>Ֆունկցիաներ և գրաֆիկներ</p>
+</div>
+</div>
+<div class="intro-item">
+<span class="intro-icon">↗</span>
+<div>
+<strong>Իրական խնդիրների լուծում</strong>
+<p>Երթուղիներ և օպտիմալացում</p>
+</div>
+</div>
+</section>
+<!-- ՄԱԹԵՄԱՏԻԿԱԿԱՆ ԴԱՍԵՐ -->
+<section id="lessons" class="section">
+<div class="section-heading">
+<span class="eyebrow">ԳԻՏԵԼԻՔԻ ՀԱՄԱԿԱՐԳ</span>
+<h2>Մաթեմատիկական դասեր</h2>
+<p>
+Ուսումնասիրիր թեմաները հերթականությամբ։ Յուրաքանչյուր դասում
+ներկայացված են տեսությունը, բանաձևերը, լուծված օրինակները և
+ինքնուրույն առաջադրանքները։
+</p>
+</div>
+<div class="lesson-list">
+<article class="lesson-card">
+<details>
+<summary>
+<span class="lesson-number">01</span>
+<span>Իրական թվեր</span>
+</summary>
+<div class="lesson-content">
+<h3>Ի՞նչ են իրական թվերը</h3>
+<p>
+Իրական թվերի բազմությունը ներառում է բոլոր այն թվերը,
+որոնք կարելի է պատկերել թվային ուղղի վրա։ Իրական թվերը
+բաժանվում են ռացիոնալ և իռացիոնալ թվերի։
+</p>
+<h4>Ռացիոնալ թվեր</h4>
+<p>
+Ռացիոնալ է այն թիվը, որը կարելի է ներկայացնել երկու
+ամբողջ թվերի հարաբերությամբ՝ m/n, որտեղ n ≠ 0։
+Օրինակներ են՝ 3, -2/5, 0.75 և 0։
+</p>
+<h4>Իռացիոնալ թվեր</h4>
+<p>
+Իռացիոնալ թվերը չեն կարող ներկայացվել երկու ամբողջ
+թվերի հարաբերությամբ։ Դրանց տասնորդական գրառումն
+անվերջ է և ոչ պարբերական։ Օրինակներ են՝ √2, √3 և π։
+</p>
+<div class="formula-box">
+\\[\\mathbb{R}=\\mathbb{Q}\\cup\\mathbb{I}\\]
+</div>
+<div class="example-box">
+<strong>Լուծված օրինակ</strong>
+<p>
+0.75 = 75/100 = 3/4, հետևաբար 0.75-ը ռացիոնալ թիվ է։
+Իսկ √2-ը իռացիոնալ թիվ է։
+</p>
+</div>
+<div class="task-box">
+<h4>Ինքնուրույն առաջադրանք</h4>
+<p>
+Հետևյալ թվերից որոշիր, թե որոնք են ռացիոնալ՝
+7/3, √9, √5, π։
+</p>
+<label for="answer1">Գրիր ռացիոնալ թվերը՝ ստորակետով բաժանելով։</label>
+<input id="answer1" class="answer-input" placeholder="Օրինակ՝ 7/3, 3">
+<button class="check-button" data-task="1">Ստուգել պատասխանը</button>
+<p class="feedback" id="feedback1" aria-live="polite"></p>
+</div>
+</div>
+</details>
+</article>
+<article class="lesson-card">
+<details>
+<summary>
+<span class="lesson-number">02</span>
+<span>Աստիճաններ և դրանց հատկությունները</span>
+</summary>
+<div class="lesson-content">
+<h3>Աստիճանի հասկացությունը</h3>
+<p>
+aⁿ արտահայտությունը նշանակում է, որ a թիվը բազմապատկվում
+է ինքն իրենով n անգամ, երբ n-ը դրական ամբողջ թիվ է։
+a-ն կոչվում է աստիճանի հիմք, իսկ n-ը՝ ցուցիչ։
+</p>
+<h4>Աստիճանների հիմնական հատկությունները</h4>
+<div class="formula-box">
+\\[a^m\\cdot a^n=a^{m+n}\\]
+\\[\\frac{a^m}{a^n}=a^{m-n},\\qquad a\\ne0\\]
+\\[(a^m)^n=a^{mn}\\]
+\\[(ab)^n=a^n b^n\\]
+\\[a^0=1,\\qquad a\\ne0\\]
+\\[a^{-n}=\\frac{1}{a^n},\\qquad a\\ne0\\]
+</div>
+<div class="example-box">
+<strong>Լուծված օրինակ</strong>
+<p>
+2³ · 2² = 2³⁺² = 2⁵ = 32։
+Նույն հիմքով աստիճանները բազմապատկելիս ցուցիչները գումարվում են։
+</p>
+</div>
+<div class="task-box">
+<h4>Ինքնուրույն առաջադրանք</h4>
+<p>Հաշվիր՝ 3² · 3³։</p>
+<label for="answer2">Պատասխան</label>
+<input id="answer2" class="answer-input" placeholder="Մուտքագրիր թիվը">
+<button class="check-button" data-task="2">Ստուգել պատասխանը</button>
+<p class="feedback" id="feedback2" aria-live="polite"></p>
+</div>
+</div>
+</details>
+</article>
+<article class="lesson-card">
+<details>
+<summary>
+<span class="lesson-number">03</span>
+<span>Ֆունկցիայի հասկացությունը</span>
+</summary>
+<div class="lesson-content">
+<h3>Ի՞նչ է ֆունկցիան</h3>
+<p>
+Ֆունկցիան այն համապատասխանությունն է, որի դեպքում
+որոշման տիրույթի յուրաքանչյուր x արժեքին համապատասխանում
+է արժեքների տիրույթի ճիշտ մեկ y արժեք։
+</p>
+<div class="formula-box">\\[y=f(x)\\]</div>
+<p>
+x-ը անկախ փոփոխականն է, իսկ y-ը՝ կախյալ փոփոխականը։
+f-ը ցույց է տալիս դրանց միջև սահմանված համապատասխանությունը։
+</p>
+<h4>Ֆունկցիայի արժեքի հաշվում</h4>
+<p>
+Ֆունկցիայի արժեքը գտնելու համար x-ի փոխարեն տեղադրում
+ենք տրված թիվը և կատարում համապատասխան գործողությունները։
+</p>
+<div class="example-box">
+<strong>Լուծված օրինակ</strong>
+<p>
+Եթե \\(f(x)=2x+3\\), ապա \\(f(2)=2\\cdot2+3=7\\)։
+</p>
+</div>
+<div class="task-box">
+<h4>Ինքնուրույն առաջադրանք</h4>
+<p>Եթե f(x) = 3x - 2, գտիր f(4)-ը։</p>
+<label for="answer3">Պատասխան</label>
+<input id="answer3" class="answer-input" placeholder="Մուտքագրիր թիվը">
+<button class="check-button" data-task="3">Ստուգել պատասխանը</button>
+<p class="feedback" id="feedback3" aria-live="polite"></p>
+</div>
+</div>
+</details>
+</article>
+<article class="lesson-card">
+<details>
+<summary>
+<span class="lesson-number">04</span>
+<span>Ֆունկցիայի որոշման և արժեքների տիրույթներ</span>
+</summary>
+<div class="lesson-content">
+<h3>Որոշման տիրույթ</h3>
+<p>
+Ֆունկցիայի որոշման տիրույթը բոլոր այն թույլատրելի x
+արժեքների բազմությունն է, որոնց համար ֆունկցիան
+սահմանված է։
+</p>
+<h4>Հիմնական սահմանափակումներ</h4>
+<ul>
+<li>Կոտորակի հայտարարը չի կարող հավասար լինել զրոյի։</li>
+<li>Իրական թվերի բազմությունում զույգ աստիճանի արմատի տակ գտնվող արտահայտությունը պետք է լինի ոչ բացասական։</li>
+<li>Լոգարիթմի արգումենտը պետք է լինի դրական։</li>
+</ul>
+<div class="example-box">
+<strong>Օրինակ 1.</strong>
+<p>
+\\(f(x)=\\frac{1}{x-4}\\) ֆունկցիայի դեպքում \\(x-4\\ne0\\),
+հետևաբար \\(x\\ne4\\)։
+</p>
+</div>
+<div class="example-box">
+<strong>Օրինակ 2.</strong>
+<p>
+\\(g(x)=\\sqrt{x-2}\\) ֆունկցիայի դեպքում \\(x-2\\geq0\\),
+հետևաբար \\(x\\geq2\\)։
+</p>
+</div>
+<div class="task-box">
+<h4>Ինքնուրույն առաջադրանք</h4>
+<p>Գտիր \\(f(x)=\\frac{1}{x+5}\\) ֆունկցիայի համար բացառվող \\(x\\) արժեքը։</p>
+<label for="answer4">Պատասխան</label>
+<input id="answer4" class="answer-input" placeholder="Մուտքագրիր թիվը">
+<button class="check-button" data-task="4">Ստուգել պատասխանը</button>
+<p class="feedback" id="feedback4" aria-live="polite"></p>
+</div>
+</div>
+</details>
+</article>
+<article class="lesson-card">
+<details>
+<summary>
+<span class="lesson-number">05</span>
+<span>Գծային ֆունկցիա</span>
+</summary>
+<div class="lesson-content">
+<h3>Գծային ֆունկցիայի հատկությունները</h3>
+<p>
+Գծային ֆունկցիան տրվում է \\(y=kx+b\\) բանաձևով,
+որտեղ \\(k\\)-ն և \\(b\\)-ն հաստատուն թվեր են։
+Գծային ֆունկցիայի գրաֆիկը ուղիղ գիծ է։
+</p>
+<div class="formula-box">
+\\[y=kx+b\\]
+\\[k=\\frac{y_2-y_1}{x_2-x_1},\\qquad x_1\\ne x_2\\]
+\\[x_0=-\\frac{b}{k},\\qquad k\\ne0\\]
+</div>
+<h4>Գործակիցների նշանակությունը</h4>
+<ul>
+<li>\\(k\\)-ն ուղիղի թեքության գործակիցն է․ եթե \\(k>0\\), ֆունկցիան աճող է, իսկ եթե \\(k<0\\), նվազող է։</li>
+<li>Եթե \\(k=0\\), ֆունկցիան հաստատուն է՝ \\(y=b\\)։</li>
+<li>\\(b\\)-ն ցույց է տալիս \\(y\\)-առանցքի հետ հատման կետի երկրորդ կոորդինատը․ հատման կետն է \\((0,b)\\)։</li>
+<li>Ֆունկցիայի զրոն այն \\(x\\)-ն է, որի դեպքում \\(y=0\\)։ Երբ \\(k\\ne0\\), այն հաշվվում է \\(x_0=-\\frac{b}{k}\\) բանաձևով։</li>
+</ul>
+<div class="example-box">
+<strong>Լուծված օրինակ</strong>
+<p>
+Եթե \\(y=2x+1\\), ապա \\(x=0\\)-ի դեպքում \\(y=1\\), իսկ \\(x=2\\)-ի դեպքում \\(y=5\\)։
+Ֆունկցիայի զրոն գտնելու համար՝ \\(2x+1=0\\), հետևաբար \\(x_0=-\\frac12\\)։
+</p>
+</div>
+<div class="task-box">
+<h4>Ինքնուրույն առաջադրանք</h4>
+<p>Եթե \\(y=4x-3\\), գտիր \\(y\\)-ը, երբ \\(x=2\\)։</p>
+<label for="answer5">Պատասխան</label>
+<input id="answer5" class="answer-input" placeholder="Մուտքագրիր թիվը">
+<button class="check-button" data-task="5">Ստուգել պատասխանը</button>
+<p class="feedback" id="feedback5" aria-live="polite"></p>
+</div>
+</div>
+</details>
+</article>
+<article class="lesson-card">
+<details>
+<summary>
+<span class="lesson-number">06</span>
+<span>Քառակուսային ֆունկցիա</span>
+</summary>
+<div class="lesson-content">
+<h3>Քառակուսային ֆունկցիայի հատկությունները</h3>
+<p>
+Քառակուսային ֆունկցիան ունի \\(y=ax^2+bx+c\\) տեսքը,
+որտեղ \\(a\\)-ն, \\(b\\)-ն և \\(c\\)-ն հաստատուն թվեր են, իսկ \\(a\\ne0\\)։
+Նրա գրաֆիկը պարաբոլ է։
+</p>
+<h4>Հիմնական բանաձևերը</h4>
+<div class="formula-box">
+\\[y=ax^2+bx+c,\\qquad a\\ne0\\]
+\\[D=b^2-4ac\\]
+\\[x_{1,2}=\\frac{-b\\pm\\sqrt{D}}{2a}\\]
+\\[x_{\\text{գ}}=-\\frac{b}{2a},\\qquad y_{\\text{գ}}=f(x_{\\text{գ}})=-\\frac{D}{4a}\\]
+\\[\\text{Սիմետրիայի առանցք՝ }x=-\\frac{b}{2a}\\]
+</div>
+<h4>Տարբերիչի և գագաթի նշանակությունը</h4>
+<p>
+\\(D\\)-ն կոչվում է տարբերիչ։ Եթե \\(D>0\\), հավասարումն ունի երկու տարբեր իրական արմատ,
+եթե \\(D=0\\)՝ մեկ կրկնակի իրական արմատ, իսկ եթե \\(D<0\\)՝ իրական արմատներ չունի։
+</p>
+<p>
+Եթե \\(a>0\\), պարաբոլի ճյուղերն ուղղված են դեպի վեր, և գագաթում ֆունկցիան ունի նվազագույն արժեք։
+Եթե \\(a<0\\), ճյուղերն ուղղված են դեպի վար, և գագաթում ֆունկցիան ունի առավելագույն արժեք։
+</p>
+<div class="formula-box">
+\\[a>0:\\quad y_{\\min}=f\\left(-\\frac{b}{2a}\\right)=-\\frac{D}{4a}\\]
+\\[a<0:\\quad y_{\\max}=f\\left(-\\frac{b}{2a}\\right)=-\\frac{D}{4a}\\]
+</div>
+<div class="example-box">
+<strong>Լուծված օրինակ</strong>
+<p>
+\\(x^2-5x+6=0\\) հավասարման համար՝
+\\(D=25-24=1\\)։
+Ուստի \\(x_1=2\\), \\(x_2=3\\)։
+</p>
+</div>
+<div class="task-box">
+<h4>Ինքնուրույն առաջադրանք</h4>
+<p>Գտիր x² - 5x + 6 = 0 հավասարման փոքր արմատը։</p>
+<label for="answer6">Պատասխան</label>
+<input id="answer6" class="answer-input" placeholder="Մուտքագրիր թիվը">
+<button class="check-button" data-task="6">Ստուգել պատասխանը</button>
+<p class="feedback" id="feedback6" aria-live="polite"></p>
+</div>
+</div>
+</details>
+</article>
+<article class="lesson-card">
+<details>
+<summary>
+<span class="lesson-number">07</span>
+<span>Ֆունկցիայի գրաֆիկ և հատկություններ</span>
+</summary>
+<div class="lesson-content">
+<h3>Ֆունկցիայի գրաֆիկ</h3>
+<p>
+Ֆունկցիայի գրաֆիկը կոորդինատային հարթության այն կետերի
+բազմությունն է, որոնց կոորդինատները բավարարում են
+y = f(x) հավասարմանը։
+</p>
+<h4>Գրաֆիկի միջոցով ուսումնասիրվող հատկությունները</h4>
+<ul>
+<li>Ֆունկցիայի զրոներ՝ այն x արժեքները, որոնց դեպքում f(x) = 0։</li>
+<li>Դրականության և բացասականության միջակայքեր։</li>
+<li>Աճման և նվազման միջակայքեր։</li>
+<li>Մեծագույն և փոքրագույն արժեքներ։</li>
+<li>Գրաֆիկի հատումները կոորդինատային առանցքների հետ։</li>
+</ul>
+<div class="example-box">
+<strong>Լուծված օրինակ</strong>
+<p>
+y = x² ֆունկցիայի գրաֆիկը պարաբոլ է։
+Նրա գագաթը (0, 0) կետն է, իսկ արժեքների տիրույթը՝
+[0, +∞)։
+</p>
+</div>
+<div class="task-box">
+<h4>Ինքնուրույն առաջադրանք</h4>
+<p>Ո՞րն է y = x² ֆունկցիայի փոքրագույն արժեքը։</p>
+<label for="answer7">Պատասխան</label>
+<input id="answer7" class="answer-input" placeholder="Մուտքագրիր թիվը">
+<button class="check-button" data-task="7">Ստուգել պատասխանը</button>
+<p class="feedback" id="feedback7" aria-live="polite"></p>
+</div>
+</div>
+</details>
+</article>
+</div>
+</section>
+<!-- ԳՐԱՖԻԿՆԵՐԻ ԼԱԲՈՐԱՏՈՐԻԱ -->
+<section id="graph-lab" class="section graph-section">
+<div class="section-heading">
+<span class="eyebrow">ՓՈՐՁԱՐԿԻՐ ԵՎ ՈՒՍՈՒՄՆԱՍԻՐԻՐ</span>
+<h2>Գրաֆիկների լաբորատորիա</h2>
+<p>
+Ընտրիր առաջարկվող ֆունկցիաներից մեկը և ուսումնասիրիր
+դրա գրաֆիկը կոորդինատային հարթության վրա։
+</p>
+</div>
+<div class="graph-panel">
+<div class="graph-tools">
+<label for="functionSelect">Ընտրիր ֆունկցիայի տեսակը</label>
+<select id="functionSelect">
+<option value="x">Գծային ֆունկցիա — y = x</option>
+<option value="2*x+1">Գծային ֆունկցիա — y = 2x + 1</option>
+<option value="x^2">Քառակուսային ֆունկցիա — y = x²</option>
+<option value="x^2-4">Քառակուսային ֆունկցիա — y = x² - 4</option>
+<option value="sqrt(x)">Արմատային ֆունկցիա — y = √x</option>
+<option value="abs(x)">Մոդուլային ֆունկցիա — y = |x|</option>
+<option value="1/x">Հակադարձ համեմատական — y = 1/x</option>
+<option value="sin(x)">Սինուսային ֆունկցիա — y = sin(x)</option>
+<option value="cos(x)">Կոսինուսային ֆունկցիա — y = cos(x)</option>
+</select>
+<label for="xMin">x-ի նվազագույն արժեքը</label>
+<input id="xMin" type="number" value="-5">
+<label for="xMax">x-ի առավելագույն արժեքը</label>
+<input id="xMax" type="number" value="5">
+<button class="primary-button" id="plotButton">
+Կառուցել գրաֆիկը
+</button>
+<p class="graph-message" id="graphMessage" aria-live="polite"></p>
+<p class="input-hint">
+Եռանկյունաչափական ֆունկցիաներում անկյունները տրված են ռադիաններով։
+</p>
+</div>
+<div class="graph-display">
+<canvas id="functionCanvas" aria-label="Ֆունկցիայի գրաֆիկ"></canvas>
+</div>
+</div>
+</section>
+<!-- ՃԱՆԱՊԱՐՀՆԵՐԻ ՕՊՏԻՄԱԼԱՑՈՒՄ -->
+<section class="section" id="research">
+<div class="section-heading"><span class="eyebrow">ՄԵՐ ՀԵՏԱԶՈՏՈՒԹՅՈՒՆԸ</span>
+<h2>Ճանապարհների օպտիմալացում</h2>
+<p>Մաթեմատիկական հաշվարկների կիրառումը տրանսպորտային համակարգի ուսումնասիրության մեջ։</p></div>
+<div class="research-panel"><div class="research-text">
+<p>Այս բաժնում ներկայացված է մեր հետազոտության հիմնական մասը՝ Երևանի ճանապարհային համակարգի ուսումնասիրությունից մինչև մաթեմատիկական հաշվարկների և օպտիմալ լուծումների որոնում։ Մենք ճանապարհային ցանցը դիտարկում ենք որպես մաթեմատիկական մոդել՝ փորձելով հասկանալ, թե ինչպես կարելի է համեմատել երթուղիները, նվազեցնել ճանապարհին ծախսվող ժամանակը և գտնել առավել արդյունավետ տարբերակներ։</p>
+<h3>1. Մաթեմատիկական բանաձևեր</h3>
+<p>Ժամանակի խնայողությունը՝ ելակետային ժամանակի նկատմամբ.</p>
+<div class="formula-box">\[\Delta t = t_0 - t, \qquad P = \frac{t_0-t}{t_0}\times 100\%\]</div>
+<p>Այստեղ t₀-ն ելակետային ժամանակն է, t-ն՝ ընտրված տարբերակի ժամանակը, P-ն՝ խնայողության տոկոսը \(t_0>0\)։ Միջին թվաբանականը՝</p>
+<div class="formula-box">\[\bar{s} = \frac{s_1+s_2+\cdots+s_n}{n}, \qquad \bar{t} = \frac{t_1+t_2+\cdots+t_n}{n}\]</div>
+<p>Գծային ֆունկցիայի հիմնական բանաձևերը՝</p>
+<div class="formula-box">
+\\[y=ax+b\\]
+\\[x_0=-\\frac{b}{a},\\qquad a\\ne0\\]
+\\[a=\\frac{y_2-y_1}{x_2-x_1},\\qquad x_1\\ne x_2\\]
+</div>
+<p>Քառակուսային ֆունկցիայի հիմնական բանաձևերը՝</p>
+<div class="formula-box">
+\\[y=ax^2+bx+c,\\qquad a\\ne0\\]
+\\[D=b^2-4ac\\]
+\\[x_{1,2}=\\frac{-b\\pm\\sqrt D}{2a}\\]
+\\[x_{\\text{գ}}=-\\frac{b}{2a},\\qquad y_{\\text{գ}}=-\\frac{D}{4a}=f(x_{\\text{գ}})\\]
+\\[a>0:\\ y_{\\min}=y_{\\text{գ}},\\qquad a<0:\\ y_{\\max}=y_{\\text{գ}}\\]
+</div>
+<h3>2. Երթուղիների պայմանական համեմատություն</h3>
+<p>Հետևյալ տվյալները ուսումնական մոդելի պայմանական արժեքներ են, ոչ թե Երևանի ճանապարհների իրական չափումներ։ Համեմատության համար ենթադրում ենք նույն մեկնարկային և վերջնական կետերը։</p>
+<div class="route-table-wrap"><table class="route-table"><thead><tr><th>Երթուղի</th><th>Հեռավորություն (կմ)</th><th>Ժամանակ (րոպե)</th><th>Երթևեկություն</th></tr></thead><tbody>
+<tr><td>Մաշտոց</td><td>6</td><td>30</td><td>Բարձր</td></tr>
+<tr><td>Աբովյան</td><td>7</td><td>24</td><td>Միջին</td></tr>
+<tr><td>Խանջյան</td><td>8</td><td>27</td><td>Ցածր</td></tr></tbody></table></div>
+<p>Եթե հիմնական չափանիշը ժամանակն է, Աբովյան տարբերակն ունի ամենափոքր պայմանական ժամանակը՝ 24 րոպե։ Մաշտոցի տարբերակի համեմատ խնայողությունը կազմում է՝</p>
+<div class="formula-box">\[\Delta t = 30-24=6\text{ րոպե}\]<br>\[P = \frac{6}{30}\times 100\%=20\%\]</div>
+<p>Հեռավորության առումով Մաշտոցի տարբերակն ամենակարճն է։ Հետևաբար ժամանակի և հեռավորության օպտիմալ տարբերակները պարտադիր չէ, որ համընկնեն։ Ֆինանսական խնայողության մասին եզրակացության համար լրացուցիչ ծախսային տվյալներ են անհրաժեշտ։</p>
+<h3>3. Գծային ֆունկցիաների գրաֆիկներ</h3>
+<p>Դիտարկենք երկու առանձին պայմանական մոդել՝ \\(y_1=2x+10\\) և \\(y_2=3x+4\\)։ Այստեղ \\(x\\)-ը պայմանական ցուցանիշ է, իսկ \\(y\\)-ը՝ րոպեներով արտահայտված մոդելային արժեք։ Այս մոդելները չեն ստացվել նախորդ աղյուսակից։</p>
+<div class="research-graph"><svg id="researchLinear" role="img" aria-label="Երկու գծային ֆունկցիաների գրաֆիկներ և հատման կետը" viewBox="0 0 600 390"></svg><p>Հատման կետը՝ (6; 22)։</p></div>
+<p>Հավասարեցնելով՝ \\(2x+10=3x+4\\), ստանում ենք \\(x=6\\), \\(y=22\\)։ Մինչև \\(x=6\\) երկրորդ մոդելի արժեքն ավելի փոքր է, իսկ \\(x>6\\) դեպքում՝ առաջինինը։</p>
+<h3>4. Քառակուսային ֆունկցիայի գրաֆիկ</h3>
+<p>Դիտարկենք պայմանական մոդել՝ \\(f(x)=x^2-6x+13=(x-3)^2+4\\), որտեղ \\(x\\)-ը պայմանական ցուցանիշ է։</p>
+<div class="research-graph"><svg id="researchQuadratic" role="img" aria-label="Քառակուսային ֆունկցիայի գրաֆիկը՝ նվազագույն կետով" viewBox="0 0 600 390"></svg><p>Նվազագույն կետը՝ (3; 4)։</p></div>
+<p>Քանի որ \\((x-3)^2\\geq0\\), ֆունկցիայի նվազագույն արժեքը \\(4\\) է, երբ \\(x=3\\)։ Սա մաթեմատիկական նվազագույն է տվյալ մոդելի համար, ոչ թե իրական երթուղու ապացույց։</p>
+<h3>5. Միջին արժեքների հաշվարկ</h3>
+<div class="formula-box">\[\bar{s}=\frac{6+7+8}{3}=7\text{ կմ}\]<br>\[\bar{t}=\frac{30+24+27}{3}=27\text{ րոպե}\]</div>
+<p>Այս միջինները վերաբերում են միայն աղյուսակի երեք պայմանական տարբերակներին և չեն ներկայացնում Երևանի ճանապարհային ցանցի միջին ցուցանիշները։</p>
+<h3>Արդյունքներ և սահմանափակումներ</h3>
+<ul><li>Պայմանական օրինակում ժամանակի նվազումը կազմել է 6 րոպե կամ 20%՝ Մաշտոցի տարբերակի նկատմամբ։</li>
+<li>Գծային մոդելների հատման կետը և քառակուսային մոդելի նվազագույնը ցույց են տալիս մաթեմատիկական համեմատության հնարավորությունները։</li>
+<li>Իրական օպտիմալացման համար անհրաժեշտ են նույն պայմաններում հավաքված ճանապարհային տվյալներ և համապատասխան սահմանափակումներ։</li></ul>
+<p>Մեր հետազոտության առանցքում մեկ գաղափար է՝ ճանապարհային խնդիրներին մոտենալ ոչ թե ենթադրություններով, այլ հաշվարկներով և հիմնավորված լուծումներով։ Մենք հավատում ենք, որ մաթեմատիկան կարող է դառնալ այն կամուրջը, որը քաղաքային խնդիրները կապում է ավելի խելացի ապագայի հետ։</p>
+<strong class="quote">«Յուրաքանչյուր երթուղի խնդիր է, յուրաքանչյուր հաշվարկ՝ հնարավոր լուծում»։</strong>
+</div></div></section>
+<!-- ՆԱԽԱԳԾԵՐ -->
+<section id="projects" class="section">
+<div class="section-heading">
+<span class="eyebrow">ՄԵՐ ԳԱՂԱՓԱՐՆԵՐԸ</span>
+<h2>Մեր նախագծերը</h2>
+<p>Հինգ նախագիծ՝ նվիրված Երևանի տրանսպորտային և լոգիստիկ խնդիրներին։</p>
+</div>
+<div class="projects-grid">
+<article class="project-card">
+<div class="project-icon">🚚</div>
+<h3>Երևանի խելացի առաքում</h3>
+<p>Առաքման երթուղիների արդյունավետ կազմակերպում և ժամանակի խնայողություն։</p>
+<a href="https://yerevan-smart-delivery.oneapp.dev/" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+<div class="qr-code" data-url="https://yerevan-smart-delivery.oneapp.dev/"></div>
+</article>
+<article class="project-card">
+<div class="project-icon">⏱️</div>
+<h3>Լոգիստիկայի ժամանակի մեքենա</h3>
+<p>Լոգիստիկ գործընթացների ժամանակային ուսումնասիրություն և համեմատություն։</p>
+<a href="https://logistics-time-machine.oneapp.dev/" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+<div class="qr-code" data-url="https://logistics-time-machine.oneapp.dev/"></div>
+</article>
+<article class="project-card">
+<div class="project-icon">📍</div>
+<h3>Երևանի կենտրոնի երթուղիների օպտիմալացում</h3>
+<p>Երթուղիների համեմատություն և արդյունավետ տարբերակների որոնում։</p>
+<a href="https://routeopt-revegvkg.manus.space/?locale=en" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+<div class="qr-code" data-url="https://routeopt-revegvkg.manus.space/?locale=en"></div>
+</article>
+<article class="project-card">
+<div class="project-icon">⚡</div>
+<h3>Yerevan E-Charge AI</h3>
+<p>Էլեկտրական մեքենաների լիցքավորման համակարգի գաղափար։</p>
+<a href="https://yerevan-e-charge-ai.oneapp.dev/" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+<div class="qr-code" data-url="https://yerevan-e-charge-ai.oneapp.dev/"></div>
+</article>
+<article class="project-card">
+<div class="project-icon">🚦</div>
+<h3>Smart Traffic AI</h3>
+<p>Տրանսպորտային հոսքերի և լուսացույցների խելացի կառավարման գաղափար։</p>
+<a href="https://smart-traffic-ai.oneapp.dev/" target="_blank" rel="noopener">Բացել նախագիծը ↗</a>
+<div class="qr-code" data-url="https://smart-traffic-ai.oneapp.dev/"></div>
+</article>
+</div>
+</section>
+<!-- ՄԵՐ ՄԱՍԻՆ -->
+<section id="about" class="section">
+<div class="section-heading">
+<span class="eyebrow">ՄԵՐ ԹԻՄԸ</span>
+<h2>Մեր մասին</h2>
+</div>
+<div class="about-panel">
+<p>
+Մենք մի խումբ ենք, որը հավատում է, որ մաթեմատիկան կարող է
+ավելին լինել, քան պարզապես թվեր ու բանաձևեր։ Մեզ միավորել է
+հետաքրքրությունը՝ ուսումնասիրելու իրական խնդիրները, գտնելու
+դրանց տրամաբանական լուծումները և նորովի դիտարկելու մեզ
+շրջապատող աշխարհը։
+</p>
+<p>
+Մեր նախագծի միջոցով փորձում ենք բացահայտել, թե ինչպես կարող են
+գիտելիքը, հետազոտությունը և ստեղծագործ մտածողությունը միավորվել՝
+ավելի արդյունավետ ու խելացի ապագա պատկերացնելու համար։
+</p>
+<strong>«Մտածում ենք խելացի, հաշվարկում ճշգրիտ, կառուցում ապագան»։</strong>
+</div>
+<h3 class="subheading">Մեր թիմը</h3>
+<div class="team-grid">
+<article class="team-card">
+<img src="https://i.postimg.cc/V668XFN2/IMG-3178.jpg" alt="Աշխեն Հարությունյան" loading="lazy">
+<h3>Աշխեն Հարությունյան</h3>
+<p>Նախագծի ղեկավար</p>
+</article>
+<article class="team-card">
+<img src="https://i.postimg.cc/xjpZ4zjr/IMG-6278.jpg" alt="Սոֆի Մարգարյան" loading="lazy">
+<h3>Սոֆի Մարգարյան</h3>
+<p>Աշակերտ</p>
+</article>
+<article class="team-card">
+<img src="https://i.postimg.cc/rw7YxbNF/IMG-3367.jpg" alt="Էլեն Մարդանյան" loading="lazy">
+<h3>Էլեն Մարդանյան</h3>
+<p>Աշակերտ</p>
+</article>
+</div>
+<div class="school-panel">
+<div class="school-text">
+<span class="eyebrow">ԿՐԹԱԿԱՆ ՀԱՍՏԱՏՈՒԹՅՈՒՆ</span>
+<h2>Վանաձորի Ա. Խլղաթյանի անվան №18 միջնակարգ դպրոց</h2>
+<p>
+Վանաձորի թիվ 18 դպրոցը հիմնադրվել է 1930 թվականին։
+1945-1946 ուսումնական տարում կրթօջախը ստացել է միջնակարգ
+դպրոցի կարգավիճակ։ 1993 թվականի ապրիլի 16-ին դպրոցը
+վերանվանվել է և կրում է իր նախկին վաստակաշատ ուսուցիչ
+Ազատ Հովհաննեսի Խլղաթյանի անունը։ 1998 թվականին
+միավորվել են Վանաձորի թիվ 14 և թիվ 18 դպրոցները։
+</p>
+<p>
+Համաձայն ՀՀ կրթության և գիտության նախարարի՝ 2011 թվականի
+հուլիսի 15-ին տրված լիցենզիաների՝ դպրոցն իրավունք ունի
+իրականացնելու տարրական ընդհանուր, հիմնական ընդհանուր և
+միջնակարգ (լրիվ) ընդհանուր կրթական ծրագրեր։
+</p>
+<p>
+Դպրոցում իրականացվում է նաև ներառական կրթություն՝
+ապահովելով կրթության հավասար հնարավորություններ բոլոր
+սովորողների համար։ Բացի այդ, դպրոցում գործում է նաև
+ռուսերենով ուսուցում։
+</p>
+<a class="primary-button map-button"
+target="_blank"
+rel="noopener"
+href="https://yandex.com/maps/?text=Vanadzor%20Yerevanyan%20highway%20151">
+Դիտել դպրոցի տեղադրությունը քարտեզում ↗
+</a>
+<p class="school-address">
+<strong>Դպրոցի հասցեն՝</strong>
+ՀՀ, քաղաք Վանաձոր, Երևանյան խճուղի 151։
+</p>
+</div>
+<img class="school-image"
+src="https://i.postimg.cc/sXkJQpty/3391A58C-EDE9-458D-B65C-C46521E5E7EF.png"
+alt="Վանաձորի Ա. Խլղաթյանի անվան թիվ 18 դպրոց"
+loading="lazy">
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-brand">
+<img class="site-logo"
+src="https://i.postimg.cc/15DcYCdn/3A9AC779-F11E-42FB-854B-4973D66DD160.png"
+alt="OPTIMATH">
+<strong>OPTIMATH</strong>
+</div>
+<p>Մտածում ենք խելացի, հաշվարկում ճշգրիտ, կառուցում ապագան։</p>
+<p>Կայքի հեղինակ՝ Սոֆի Մարգարյան</p>
+<small>© <span id="year"></span> OPTIMATH</small>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+
+// Հետազոտական գրաֆիկներ՝ նույն մասշտաբով x և y առանցքների վրա։
+function drawResearchGraph(id, xmin, xmax, ymin, ymax, xstep, ystep, curves, points, xLabel, yLabel) {
+  const svg = document.getElementById(id);
+  if (!svg) return;
+  const ns = "http://www.w3.org/2000/svg";
+  const left = 64, top = 28, width = 500, height = 300;
+  const sx = x => left + (x-xmin)/(xmax-xmin)*width;
+  const sy = y => top + height-(y-ymin)/(ymax-ymin)*height;
+  function add(tag, attrs, text) {
+    const e = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k,v]) => e.setAttribute(k,v));
+    if (text !== undefined) e.textContent = text;
+    svg.appendChild(e); return e;
+  }
+  svg.replaceChildren();
+  add("rect",{x:left,y:top,width,height,fill:"#fff",stroke:"#d0dfeb"});
+  for(let x=xmin;x<=xmax+1e-9;x+=xstep){
+    add("line",{x1:sx(x),x2:sx(x),y1:top,y2:top+height,stroke:"#e0eaf2"});
+    add("text",{x:sx(x),y:top+height+18,"text-anchor":"middle",fill:"#314b60","font-size":12},x);
+  }
+  for(let y=ymin;y<=ymax+1e-9;y+=ystep){
+    add("line",{x1:left,x2:left+width,y1:sy(y),y2:sy(y),stroke:"#e0eaf2"});
+    add("text",{x:left-10,y:sy(y)+4,"text-anchor":"end",fill:"#314b60","font-size":12},y);
+  }
+  add("line",{x1:sx(0),x2:sx(0),y1:top,y2:top+height,stroke:"#526e84","stroke-width":1.5});
+  add("line",{x1:left,x2:left+width,y1:sy(0),y2:sy(0),stroke:"#526e84","stroke-width":1.5});
+  add("text",{x:314,y:375,"text-anchor":"middle",fill:"#314b60","font-size":13},xLabel);
+  add("text",{x:14,y:180,transform:"rotate(-90 14 180)","text-anchor":"middle",fill:"#314b60","font-size":13},yLabel);
+  curves.forEach(c=>{
+    let d="";
+    for(let i=0;i<=400;i++){
+      const x=xmin+(xmax-xmin)*i/400;
+      d+=(i?" L ":"M ")+sx(x)+" "+sy(c.f(x));
+    }
+    add("path",{d,fill:"none",stroke:c.color,"stroke-width":2.5});
+  });
+  points.forEach(p=>{
+    add("line",{x1:sx(p.x),x2:sx(p.x),y1:sy(0),y2:sy(p.y),stroke:"#64748b","stroke-dasharray":"4 4"});
+    add("line",{x1:sx(0),x2:sx(p.x),y1:sy(p.y),y2:sy(p.y),stroke:"#64748b","stroke-dasharray":"4 4"});
+    add("circle",{cx:sx(p.x),cy:sy(p.y),r:5,fill:"#b45309",stroke:"white","stroke-width":1.5});
+    add("text",{x:sx(p.x)+10,y:sy(p.y)-10,fill:"#78350f","font-size":13,"font-weight":"bold"},p.label);
+  });
+}
+drawResearchGraph("researchLinear",0,10,0,40,2,5,
+ [{f:x=>2*x+10,color:"#2563eb"},{f:x=>3*x+4,color:"#0f766e"}],
+ [{x:6,y:22,label:"(6; 22)"}],"x — պայմանական ցուցանիշ","y — րոպե");
+drawResearchGraph("researchQuadratic",0,6,0,16,1,2,
+ [{f:x=>x*x-6*x+13,color:"#2563eb"}],
+ [{x:3,y:4,label:"(3; 4)"}],"x — պայմանական ցուցանիշ","f(x) — մոդելային արժեք");
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+// 1. Բջջային ցանկ
+const menuButton = document.getElementById("menuToggle");
+const navigation = document.getElementById("mainNav");
+if (menuButton && navigation) {
+menuButton.addEventListener("click", () => {
+navigation.classList.toggle("open");
+menuButton.textContent =
+navigation.classList.contains("open") ? "✕" : "☰";
+});
+navigation.querySelectorAll("a").forEach(link => {
+link.addEventListener("click", () => {
+navigation.classList.remove("open");
+menuButton.textContent = "☰";
+});
+});
+}
+// 2. Ստորին հատվածի տարեթիվ
+const year = document.getElementById("year");
+if (year) {
+year.textContent = new Date().getFullYear();
+}
+// 3. Գլխավոր էջի շարժվող մաթեմատիկական օրինակներ
+const animatedNumber = document.getElementById("animatedNumber");
+const mathExamples = [
+"1 + 1 = 2",
+"3² = 9",
+"√16 = 4",
+"2 × 5 = 10",
+"π ≈ 3.14",
+"5² = 25",
+"10 ÷ 2 = 5",
+"4³ = 64"
+];
+let currentExample = 0;
+if (animatedNumber) {
+setInterval(() => {
+currentExample = (currentExample + 1) % mathExamples.length;
+animatedNumber.style.opacity = "0";
+setTimeout(() => {
+animatedNumber.textContent = mathExamples[currentExample];
+animatedNumber.style.opacity = "1";
+}, 250);
+}, 2500);
+animatedNumber.style.transition = "opacity .25s";
+}
+// 4. Առաջադրանքների պատասխանների ստուգում
+const correctAnswers = {
+2: ["243"],
+3: ["10"],
+4: ["-5"],
+5: ["5"],
+6: ["2"],
+7: ["0"]
+};
+function normalizeAnswer(value) {
+return value
+.trim()
+.toLowerCase()
+.replace(/\s+/g, "")
+.replace(/−/g, "-")
+.replace(/,/g, ".");
+}
+document.querySelectorAll(".check-button").forEach(button => {
+button.addEventListener("click", () => {
+const task = button.dataset.task;
+const input = document.getElementById("answer" + task);
+const feedback = document.getElementById("feedback" + task);
+if (!input || !feedback) return;
+const userAnswer = normalizeAnswer(input.value);
+if (!userAnswer) {
+feedback.textContent = "Խնդրում ենք նախ մուտքագրել պատասխանը։";
+feedback.className = "feedback incorrect";
+return;
+}
+let isCorrect = false;
+// Առաջին առաջադրանքում անհրաժեշտ է ստուգել երկու թիվը
+if (task === "1") {
+const parts = userAnswer
+.split(/[; ]+/)
+.filter(Boolean)
+.sort();
+const expected = ["3", "7/3"].sort();
+isCorrect =
+parts.length === expected.length &&
+parts.every((part, index) => part === expected[index]);
+} else {
+isCorrect = correctAnswers[task].includes(userAnswer);
+}
+if (isCorrect) {
+feedback.textContent = "Ճիշտ է։ Շարունակիր այդպես։";
+feedback.className = "feedback correct";
+} else {
+feedback.textContent =
+"Այս պատասխանը ճիշտ չէ։ Կրկին փորձիր՝ ուսումնասիրելով օրինակը։";
+feedback.className = "feedback incorrect";
+}
+});
+});
+// 5. Նախագծերի QR կոդեր
+function createQRCodes() {
+if (typeof QRCode === "undefined") return;
+document.querySelectorAll(".qr-code").forEach(container => {
+if (container.dataset.created === "true") return;
+const url = container.dataset.url;
+if (!url) return;
+container.dataset.created = "true";
+new QRCode(container, {
+text: url,
+width: 100,
+height: 100,
+colorDark: "#285e83",
+colorLight: "#ffffff",
+correctLevel: QRCode.CorrectLevel.H
+});
+});
+}
+if (typeof QRCode !== "undefined") {
+createQRCodes();
+} else {
+const qrScript = document.createElement("script");
+qrScript.src =
+"https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+qrScript.onload = createQRCodes;
+qrScript.onerror = () => {
+document.querySelectorAll(".qr-code").forEach(container => {
+container.textContent = "QR կոդը հասանելի չէ։ Օգտագործիր հղումը։";
+});
+};
+document.head.appendChild(qrScript);
+}
+// 6. Գրաֆիկների լաբորատորիա
+const canvas = document.getElementById("functionCanvas");
+const functionSelect = document.getElementById("functionSelect");
+const xMinInput = document.getElementById("xMin");
+const xMaxInput = document.getElementById("xMax");
+const plotButton = document.getElementById("plotButton");
+const graphMessage = document.getElementById("graphMessage");
+if (!canvas || !functionSelect || !xMinInput || !xMaxInput) return;
+const ctx = canvas.getContext("2d");
+function showMessage(message, error = false) {
+if (!graphMessage) return;
+graphMessage.textContent = message;
+graphMessage.style.color = error ? "#c45d4b" : "#397ca8";
+}
+function niceStep(value) {
+if (!Number.isFinite(value) || value <= 0) return 1;
+const power = Math.pow(10, Math.floor(Math.log10(value)));
+const normalized = value / power;
+let step;
+if (normalized <= 1) step = 1;
+else if (normalized <= 2) step = 2;
+else if (normalized <= 5) step = 5;
+else step = 10;
+return step * power;
+}
+function drawGraph() {
+const expression = functionSelect.value;
+const xMin = Number(xMinInput.value);
+const xMax = Number(xMaxInput.value);
+if (!Number.isFinite(xMin) || !Number.isFinite(xMax) || xMin >= xMax) {
+showMessage("Ստուգիր x-ի նվազագույն և առավելագույն արժեքները։", true);
+return;
+}
+if (xMax - xMin > 1000) {
+showMessage("Ընտրիր ավելի փոքր միջակայք։", true);
+return;
+}
+if (typeof math === "undefined") {
+showMessage("Մաթեմատիկական գրադարանը չի բեռնվել։ Ստուգիր ինտերնետային կապը։", true);
+return;
+}
+let compiled;
+try {
+compiled = math.compile(expression);
+} catch (error) {
+showMessage("Ֆունկցիայի բանաձևը հնարավոր չէ մշակել։", true);
+return;
+}
+const width = canvas.clientWidth;
+const height = canvas.clientHeight;
+if (!width || !height) return;
+const pixelRatio = window.devicePixelRatio || 1;
+canvas.width = Math.round(width * pixelRatio);
+canvas.height = Math.round(height * pixelRatio);
+ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+ctx.clearRect(0, 0, width, height);
+const margin = {
+left: 45,
+right: 18,
+top: 20,
+bottom: 35
+};
+const graphWidth = width - margin.left - margin.right;
+const graphHeight = height - margin.top - margin.bottom;
+if (graphWidth <= 0 || graphHeight <= 0) return;
+const samples = [];
+const sampleCount = Math.max(350, Math.floor(graphWidth * 2));
+let yMin = Infinity;
+let yMax = -Infinity;
+// Ֆունկցիայի արժեքների հաշվարկ
+for (let i = 0; i <= sampleCount; i++) {
+const x = xMin + (xMax - xMin) * i / sampleCount;
+let y = NaN;
+try {
+const result = compiled.evaluate({ x });
+if (typeof result === "number" && Number.isFinite(result)) {
+y = result;
+}
+} catch (error) {
+y = NaN;
+}
+samples.push({ x, y });
+if (Number.isFinite(y) && Math.abs(y) < 1e7) {
+yMin = Math.min(yMin, y);
+yMax = Math.max(yMax, y);
+}
+}
+if (!Number.isFinite(yMin) || !Number.isFinite(yMax)) {
+showMessage("Ընտրված միջակայքում գրաֆիկը կառուցել հնարավոր չէ։", true);
+return;
+}
+if (yMin === yMax) {
+yMin -= 1;
+yMax += 1;
+}
+const padding = (yMax - yMin) * 0.12;
+yMin -= padding;
+yMax += padding;
+function screenX(x) {
+return margin.left + (x - xMin) / (xMax - xMin) * graphWidth;
+}
+function screenY(y) {
+return margin.top + (yMax - y) / (yMax - yMin) * graphHeight;
+}
+// Կոորդինատային ցանց
+ctx.strokeStyle = "#e3edf5";
+ctx.lineWidth = 1;
+const xStep = niceStep((xMax - xMin) / 10);
+const yStep = niceStep((yMax - yMin) / 8);
+for (
+let x = Math.ceil(xMin / xStep) * xStep;
+x <= xMax;
+x += xStep
+) {
+const px = screenX(x);
+ctx.beginPath();
+ctx.moveTo(px, margin.top);
+ctx.lineTo(px, height - margin.bottom);
+ctx.stroke();
+}
+for (
+let y = Math.ceil(yMin / yStep) * yStep;
+y <= yMax;
+y += yStep
+) {
+const py = screenY(y);
+ctx.beginPath();
+ctx.moveTo(margin.left, py);
+ctx.lineTo(width - margin.right, py);
+ctx.stroke();
+}
+// Կոորդինատային առանցքներ
+ctx.strokeStyle = "#526e84";
+ctx.lineWidth = 1.7;
+if (xMin <= 0 && xMax >= 0) {
+const zeroX = screenX(0);
+ctx.beginPath();
+ctx.moveTo(zeroX, margin.top);
+ctx.lineTo(zeroX, height - margin.bottom);
+ctx.stroke();
+}
+if (yMin <= 0 && yMax >= 0) {
+const zeroY = screenY(0);
+ctx.beginPath();
+ctx.moveTo(margin.left, zeroY);
+ctx.lineTo(width - margin.right, zeroY);
+ctx.stroke();
+}
+// Թվային նշումներ
+ctx.fillStyle = "#536d81";
+ctx.font = "11px Arial";
+for (
+let x = Math.ceil(xMin / xStep) * xStep;
+x <= xMax;
+x += xStep
+) {
+const px = screenX(x);
+const zeroY = yMin <= 0 && yMax >= 0
+? screenY(0)
+: height - margin.bottom;
+ctx.fillText(
+Number(x.toPrecision(4)).toString(),
+px - 7,
+zeroY + 15
+);
+}
+for (
+let y = Math.ceil(yMin / yStep) * yStep;
+y <= yMax;
+y += yStep
+) {
+const py = screenY(y);
+const zeroX = xMin <= 0 && xMax >= 0
+? screenX(0)
+: margin.left;
+ctx.fillText(
+Number(y.toPrecision(4)).toString(),
+zeroX + 6,
+py - 5
+);
+}
+// Ֆունկցիայի գրաֆիկ
+ctx.save();
+ctx.beginPath();
+ctx.rect(margin.left, margin.top, graphWidth, graphHeight);
+ctx.clip();
+ctx.beginPath();
+ctx.strokeStyle = "#318bd1";
+ctx.lineWidth = 3;
+ctx.lineJoin = "round";
+let drawing = false;
+let previousY = null;
+samples.forEach(point => {
+if (!Number.isFinite(point.y) || Math.abs(point.y) > 1e7) {
+drawing = false;
+previousY = null;
+return;
+}
+const px = screenX(point.x);
+const py = screenY(point.y);
+if (
+!Number.isFinite(py) ||
+py < margin.top - graphHeight * 3 ||
+py > height - margin.bottom + graphHeight * 3
+) {
+drawing = false;
+previousY = null;
+return;
+}
+// Կանխում է գրաֆիկի սխալ միացումը խզման կետերում
+if (
+previousY !== null &&
+Math.abs(py - previousY) > graphHeight * 0.7
+) {
+drawing = false;
+}
+if (!drawing) {
+ctx.moveTo(px, py);
+drawing = true;
+} else {
+ctx.lineTo(px, py);
+}
+previousY = py;
+});
+ctx.stroke();
+ctx.restore();
+showMessage("Գրաֆիկը հաջողությամբ կառուցվեց։");
+}
+// Ընտրացանկից ֆունկցիա ընտրելիս կառուցել գրաֆիկը
+functionSelect.addEventListener("change", drawGraph);
+if (plotButton) {
+plotButton.addEventListener("click", drawGraph);
+}
+xMinInput.addEventListener("change", drawGraph);
+xMaxInput.addEventListener("change", drawGraph);
+// Էկրանի չափի փոփոխության դեպքում նորից կառուցել
+let resizeTimeout;
+window.addEventListener("resize", () => {
+clearTimeout(resizeTimeout);
+resizeTimeout = setTimeout(drawGraph, 150);
+});
+// Սկզբնական գրաֆիկ
+drawGraph();
+// 7. Ցանկում ընթացիկ բաժնի նշում
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll("#mainNav a");
+if ("IntersectionObserver" in window) {
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if (!entry.isIntersecting) return;
+navLinks.forEach(link => {
+const active =
+link.getAttribute("href") === "#" + entry.target.id;
+link.classList.toggle("active", active);
+});
+});
+}, {
+rootMargin: "-25% 0px -60% 0px"
+});
+sections.forEach(section => observer.observe(section));
+}
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    window.MathJax.typesetPromise();
+  }
+});
+</script>
+</body>
+</html>
